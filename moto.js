@@ -9,7 +9,7 @@ const tela = (c) => { const r = c.getBoundingClientRect(), k = Math.min(devicePi
 
 // ---------- i fogli a 24 pose dei compagni ----------
 const fogli = {};
-const foglio = (s) => fogli[s] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = D.r + 'img/giro-' + s + '.webp'; });
+const foglio = (s) => fogli[s] ??= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = D.r + 'img/giro-' + s + '.webp?v=' + D.v; });
 const posa = (c, img, a) => { const x = c.getContext('2d'), l = img.width / 6, k = ((Math.round(a) % N) + N) % N; if (c.width !== l) c.width = c.height = l; x.clearRect(0, 0, l, l); x.drawImage(img, (k % 6) * l, (k / 6 | 0) * l, l, l, 0, 0, l, l); };
 
 // ---------- apertura: telefono in 3D e volpe che si gira verso di te ----------
@@ -97,7 +97,7 @@ tond.addEventListener('keydown', (e) => { const d = { ArrowLeft: 1, ArrowRight: 
 // un cuore, quello del logo, quando si sceglie il compagno
 const affetto = () => { if (calmo) return; const o = document.createElement('i'); o.className = 'affetto'; o.innerHTML = '<svg viewBox="84 147 32 32"><path fill="#FF7FA6" d="M100 178C95 173 84.500 166 84.500 156.500C84.500 151 88.500 147.500 92.800 147.500C96.300 147.500 98.800 149.300 100 152.300C101.200 149.300 103.700 147.500 107.200 147.500C111.500 147.500 115.500 151 115.500 156.500C115.500 166 105 173 100 178Z"/></svg>'; tond.parentElement.append(o);
   o.animate([{ transform: 'translateY(20px) scale(0)' }, { transform: 'translateY(-6px) scale(1.12)', offset: .3 }, { transform: 'translateY(-12px) scale(1)', offset: .75 }, { transform: 'translateY(-26px) scale(0)' }], { duration: 1300, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => o.remove(); };
-for (const x of bott) x.addEventListener('click', () => { for (const y of bott) y.setAttribute('aria-pressed', y === x); grande.src = D.r + 'img/' + x.dataset.s + '.webp'; grande.alt = x.title; tond.setAttribute('aria-label', x.title + '. ' + D.gira); metti(x.dataset.s, true); affetto(); });
+for (const x of bott) x.addEventListener('click', () => { for (const y of bott) y.setAttribute('aria-pressed', y === x); grande.src = D.r + 'img/' + x.dataset.s + '.webp?v=' + D.v; grande.alt = x.title; tond.setAttribute('aria-label', x.title + '. ' + D.gira); metti(x.dataset.s, true); affetto(); });
 
 // ---------- la giornata da comporre ----------
 const cibi = [...document.querySelectorAll('.cibo')], sez = $('diet'), PARTI = ['balance', 'plants', 'water', 'meals'];
