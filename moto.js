@@ -34,7 +34,7 @@ if (!calmo) {
 
 // ---------- 28 giorni di segnali diventano un numero ----------
 const nastro = $('nastro'), cv = $('punti28'), passi = [...document.querySelectorAll('.passo')], num = $('num28'), etich = [...document.querySelectorAll('.riga')];
-const COL = ['#EE6A2C', '#F2F5F5', '#7FB2FF'], M = innerWidth < 760 ? 2400 : 5200;
+const COL = ['#5EEBC4', '#FFFFFF', '#8FBDFF'], M = innerWidth < 760 ? 2400 : 5200;
 let sd = 7; const caso = () => (sd = (sd * 16807) % 2147483647) / 2147483647, gauss = () => (caso() + caso() + caso() - 1.5) * 1.15;
 const giorni = [0, 1, 2].map(() => Array.from({ length: 28 }, () => gauss()));
 const P = Array.from({ length: M }, (_, i) => ({ g: i % 3, u: caso(), n: gauss(), n2: gauss(), r: caso(), cx: caso(), cy: caso(), t: i / M, d: caso() * .3, s: 1.2 + caso() ** 3 * 3.4 }));
@@ -62,8 +62,8 @@ const disegna = (p, t) => {
     if (c > 0) arco[o.t < .64 ? 0 : 1].push(x, y, o.s + c * .5, c);
   }
   const giu = (v, col, m) => { ctx.fillStyle = col; for (let i = 0; i < v.length; i += 4) { ctx.globalAlpha = v[i + 3] * m; const s = v[i + 2]; ctx.fillRect(v[i] - s / 2, v[i + 1] - s / 2, s, s); } };
-  if (p > .66) { const f = liscio(.72, .96, p), g = ctx.createRadialGradient(CX, CY, R * .3, CX, CY, R * 1.75); g.addColorStop(0, 'rgba(238,106,44,0)'); g.addColorStop(.46, `rgba(238,106,44,${.2 * f})`); g.addColorStop(1, 'rgba(238,106,44,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  luce.forEach((v, i) => giu(v, COL[i], .9)); giu(arco[1], '#5B676B', .75); giu(arco[0], '#EE6A2C', 1); ctx.globalAlpha = 1;
+  if (p > .66) { const f = liscio(.72, .96, p), g = ctx.createRadialGradient(CX, CY, R * .3, CX, CY, R * 1.75); g.addColorStop(0, 'rgba(94,235,196,0)'); g.addColorStop(.46, `rgba(94,235,196,${.2 * f})`); g.addColorStop(1, 'rgba(94,235,196,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  luce.forEach((v, i) => giu(v, COL[i], .9)); giu(arco[1], '#7FA3A6', .7); giu(arco[0], '#5EEBC4', 1); ctx.globalAlpha = 1;
   const c = liscio(.68, .93, p); num.style.opacity = liscio(.7, .82, p); num.style.left = CX + 'px'; num.style.top = CY + 'px'; num.firstElementChild.textContent = Math.round(64 * c);
   const e = liscio(.12, .2, p) * (1 - liscio(.6, .68, p)); etich.forEach((x, i) => { x.style.opacity = e; x.style.left = X0 + 'px'; x.style.top = Y0 + h * i + 'px'; x.classList.toggle('solito', p > .5); });
   const q = p < .36 ? 0 : p < .64 ? 1 : 2; if (q !== ultimo) { passi.forEach((x, i) => x.classList.toggle('ora', i === q)); ultimo = q; }
@@ -94,7 +94,10 @@ tond.addEventListener('pointerdown', (e) => { tira = e.clientX; mosso = true; ve
 tond.addEventListener('pointermove', (e) => { if (tira === null) return; const d = (e.clientX - tira) / 13; tira = e.clientX; ang -= d; vel = -d; });
 for (const k of ['pointerup', 'pointercancel']) tond.addEventListener(k, () => { tira = null; vai(); });
 tond.addEventListener('keydown', (e) => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return; e.preventDefault(); mosso = true; ang += d; vel = 0; if (img3) posa(tond, img3, ang); });
-for (const x of bott) x.addEventListener('click', () => { for (const y of bott) y.setAttribute('aria-pressed', y === x); grande.src = D.r + 'img/' + x.dataset.s + '.webp'; grande.alt = x.title; tond.setAttribute('aria-label', x.title + '. ' + D.gira); metti(x.dataset.s, true); });
+// un cuore, quello del logo, quando si sceglie il compagno
+const affetto = () => { if (calmo) return; const o = document.createElement('i'); o.className = 'affetto'; o.innerHTML = '<svg viewBox="84 147 32 32"><path fill="#FF7FA6" d="M100 178C95 173 84.500 166 84.500 156.500C84.500 151 88.500 147.500 92.800 147.500C96.300 147.500 98.800 149.300 100 152.300C101.200 149.300 103.700 147.500 107.200 147.500C111.500 147.500 115.500 151 115.500 156.500C115.500 166 105 173 100 178Z"/></svg>'; tond.parentElement.append(o);
+  o.animate([{ transform: 'translateY(20px) scale(0)' }, { transform: 'translateY(-6px) scale(1.12)', offset: .3 }, { transform: 'translateY(-12px) scale(1)', offset: .75 }, { transform: 'translateY(-26px) scale(0)' }], { duration: 1300, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => o.remove(); };
+for (const x of bott) x.addEventListener('click', () => { for (const y of bott) y.setAttribute('aria-pressed', y === x); grande.src = D.r + 'img/' + x.dataset.s + '.webp'; grande.alt = x.title; tond.setAttribute('aria-label', x.title + '. ' + D.gira); metti(x.dataset.s, true); affetto(); });
 
 // ---------- la giornata da comporre ----------
 const cibi = [...document.querySelectorAll('.cibo')], sez = $('diet'), PARTI = ['balance', 'plants', 'water', 'meals'];
@@ -106,7 +109,7 @@ const ricalcola = () => {
   conta(r ? r.punti : null); $('dkcal').textContent = kcal.toLocaleString(D.l, { useGrouping: 'always' }); $('dacqua').textContent = acqua; $('dconsiglio').textContent = r ? D.consigli[r.consiglio] : D.pochi;
   for (const k of PARTI) { const m = D.max[k], v = r ? r.parti[k] : 0; $('a-' + k).style.strokeDashoffset = 100 - (100 * v) / m; $('a-' + k).style.opacity = v ? 1 : 0; $('p-' + k).textContent = r ? v : '–'; }
 };
-const vola = (da, verde) => { if (calmo) return; const a = da.getBoundingClientRect(), b = $('danello').getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return; const o = document.createElement('i'); o.className = 'vola'; o.style.background = verde ? '#1FA37A' : '#EE6A2C'; o.style.left = a.left + a.width / 2 + 'px'; o.style.top = a.top + a.height / 2 + 'px'; document.body.append(o); const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+const vola = (da, verde) => { if (calmo) return; const a = da.getBoundingClientRect(), b = $('danello').getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return; const o = document.createElement('i'); o.className = 'vola'; o.style.background = verde ? '#17A58E' : '#0F3D46'; o.style.left = a.left + a.width / 2 + 'px'; o.style.top = a.top + a.height / 2 + 'px'; document.body.append(o); const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
   o.animate([{ transform: 'scale(1)' }, { transform: `translate(${x * .5}px,${y * .5 - 70}px) scale(1.5)`, offset: .5 }, { transform: `translate(${x}px,${y}px) scale(.3)`, opacity: .4 }], { duration: 560, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => o.remove(); };
 let toccato = false, coda = [];
 const ferma = () => { toccato = true; coda.forEach(clearTimeout); coda = []; };
