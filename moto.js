@@ -107,7 +107,7 @@ const ricalcola = () => {
   const su = cibi.filter((c) => c.getAttribute('aria-pressed') === 'true'), kcal = su.reduce((a, c) => a + +c.dataset.k, 0);
   const pasti = new Set(su.map((c) => c.dataset.m).filter((m) => m !== 'snack')).size, r = dieta({ kcal, obiettivo: D.obiettivo, verdi: su.filter((c) => c.dataset.v).length, acqua, pasti });
   conta(r ? r.punti : null); $('dkcal').textContent = kcal.toLocaleString(D.l, { useGrouping: 'always' }); $('dacqua').textContent = acqua; $('dconsiglio').textContent = r ? D.consigli[r.consiglio] : D.pochi;
-  for (const k of PARTI) { const m = D.max[k], v = r ? r.parti[k] : 0; $('a-' + k).style.strokeDashoffset = 100 - (100 * v) / m; $('a-' + k).style.opacity = v ? 1 : 0; $('p-' + k).textContent = r ? v : '–'; }
+  for (const k of PARTI) { const m = D.max[k], v = r?.parti[k] ?? 0; $('a-' + k).style.strokeDashoffset = 100 - (100 * v) / m; $('a-' + k).style.opacity = v ? 1 : 0; $('p-' + k).textContent = r && k in r.parti ? v : '–'; }
 };
 const vola = (da, verde) => { if (calmo) return; const a = da.getBoundingClientRect(), b = $('danello').getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return; const o = document.createElement('i'); o.className = 'vola'; o.style.background = verde ? '#17A58E' : '#0F3D46'; o.style.left = a.left + a.width / 2 + 'px'; o.style.top = a.top + a.height / 2 + 'px'; document.body.append(o); const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
   o.animate([{ transform: 'scale(1)' }, { transform: `translate(${x * .5}px,${y * .5 - 70}px) scale(1.5)`, offset: .5 }, { transform: `translate(${x}px,${y}px) scale(.3)`, opacity: .4 }], { duration: 560, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => o.remove(); };
